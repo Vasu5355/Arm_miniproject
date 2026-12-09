@@ -1,142 +1,212 @@
 # Adaptive Street Light Control Using Time and Environmental Illumination
 
-An embedded street-light control project built around the **LPC2148 ARM7 microcontroller**. The system combines RTC-based time monitoring with an LDR-based ambient-light measurement to control an LED streetlight automatically.
+An embedded street-light control project built around the **LPC2148 ARM7 microcontroller**. The system uses real-time clock (RTC) information and ambient-light measurements from an LDR to control a streetlight LED.
 
-## Project Overview
+## 1. Project Overview
 
-Conventional streetlights that rely only on fixed schedules or manual switching can remain ON when they are not needed. This project demonstrates an adaptive approach: the controller checks the time and the surrounding illumination, then updates the streetlight output.
+Conventional streetlights may remain ON when they are not required. This project demonstrates an adaptive street-light controller that monitors the time and surrounding illumination, then controls the LED output accordingly.
 
-The project abstract describes a user-configurable ON/OFF schedule and an interrupt-driven menu. The supplied source code currently implements RTC display/editing and an LDR/time-based LED decision; see [Implementation notes](#implementation-notes) for differences and missing source files.
+The project uses an LCD to display the RTC time and status, a keypad for user input, and an external interrupt (EINT0) to enter the RTC editing routine.
 
-## Main Features
+## 2. Main Features
 
-- LPC2148-based embedded control.
-- RTC-based time display.
-- LDR input sampled through the microcontroller ADC.
-- Automatic LED control based on time and ambient illumination.
-- 16×2 LCD status display.
-- 4×4 matrix keypad input.
-- External interrupt (EINT0) used to enter the RTC editing menu.
-- Keypad menu for editing hours, minutes, and seconds.
+- LPC2148 ARM7 microcontroller-based control.
+- RTC-based time monitoring and display.
+- LDR input sampled through the ADC.
+- Automatic LED control using time and ambient-light conditions.
+- 16×2 LCD for displaying time and LED status.
+- 4×4 matrix keypad for menu input.
+- EINT0 external interrupt to enter the RTC editing menu.
+- RTC hour, minute, and second editing through the keypad.
 
-## Hardware Requirements
+## 3. Hardware Requirements
 
 The project abstract lists the following hardware:
 
-- LPC2148 microcontroller
-- LCD
+- LPC2148 microcontroller board
+- 16×2 LCD
 - 4×4 matrix keypad
-- LEDs / streetlight LED module
+- LED / streetlight LED module
 - LDR (Light Dependent Resistor)
 - Buzzer
 
-**Note:** The supplied C files directly configure and use the LPC2148, LCD, keypad, LDR/ADC interface, RTC-related functions, and an LED output. A buzzer is listed in the abstract, but no buzzer-control implementation is present in the supplied source archive.
+**Implementation note:** The supplied source files show LCD, keypad, RTC-related, ADC/LDR, interrupt, and LED-control interfaces. A buzzer is listed in the abstract, but a buzzer-control routine is not visible in the supplied source files.
 
-## Software Requirements
-
-As specified in the project abstract:
+## 4. Software Requirements
 
 - Embedded C
 - Keil C Compiler / Keil µVision
-- Flash Magic (for programming the target board)
+- Flash Magic (for programming the LPC2148)
+- LPC21xx device header and target support files
 
-The source includes the LPC21xx device header (`LPC21xx.h`) and a Keil ARM startup assembly file (`Startup.s`).
+The source code includes `LPC21xx.h` for LPC214x register definitions.
 
-## Repository Structure
+## 5. Repository Structure
 
-The supplied ZIP contains the following files:
+The current GitHub repository keeps the project source files inside the `CODE/` directory. The root contains the README file and the code folder.
 
 ```text
-Arm_miniproject-main/
-├── CODE/
-│   └── FILES
-├── Startup.s
-├── defines.h
-├── delay.c
-├── delay.h
-├── edit.c
-├── edit.h
-├── eint.c
-├── eint.h
-├── funs.h
-├── kpm.h
-├── kpm2.c
-├── kpm_defines.h
-├── lcd.c
-├── lcd.h
-├── lcd_defines.h
-├── ledstatus.c
-├── ledstatus.h
-├── maiin.c
-└── types.h
+Arm_miniproject/
+├── README.md
+└── CODE/
+    ├── FILES
+    ├── defines.h
+    ├── delay.c
+    ├── delay.h
+    ├── edit.c
+    ├── edit.h
+    ├── eint.c
+    ├── eint.h
+    ├── funs.c
+    ├── funs.h
+    ├── kpm.h
+    ├── kpm2.c
+    ├── kpm_defines.h
+    ├── lcd.c
+    ├── lcd.h
+    ├── lcd_definesh.h
+    ├── led_status.h
+    ├── ledstatus.c
+    ├── ledstatus.h
+    ├── maiin.c
+    └── types.h
 ```
 
-`maiin.c` contains the `main()` function (the filename is spelled with three consecutive `i` characters in the supplied archive).
+### Source file responsibilities
 
-## System Operation
+| File / module | Purpose |
+|---|---|
+| `maiin.c` | Main program flow and peripheral initialization calls |
+| `defines.h` | Common project definitions |
+| `types.h` | Type definitions used by the project |
+| `delay.c`, `delay.h` | Delay function implementation and declarations |
+| `edit.c`, `edit.h` | RTC editing menu logic |
+| `eint.c`, `eint.h` | External interrupt configuration and service routine |
+| `funs.c`, `funs.h` | Supporting project functions |
+| `kpm2.c`, `kpm.h`, `kpm_defines.h` | Keypad scanning and keypad definitions |
+| `lcd.c`, `lcd.h`, `lcd_definesh.h` | LCD interface and definitions |
+| `ledstatus.c`, `ledstatus.h`, `led_status.h` | LED status control interface |
+| `FILES` | Existing file included in the CODE directory |
 
-1. The program initializes the LCD, external interrupt, RTC, keypad, and ADC.
-2. The RTC time is displayed on the LCD.
-3. The main loop checks whether the EINT0 interrupt has requested the edit menu.
-4. When the menu is entered, keypad input is used to select and edit the hour, minute, or second value.
-5. The LDR voltage is read through the ADC.
-6. The LED output is updated according to the time and illumination condition.
-7. The LCD displays the LED status as `LED:ON` or `LED:OFF`.
+The filename `maiin.c` is intentionally shown as it appears in the repository.
 
-### LED Control Logic in the Supplied Code
+## 6. System Flowchart and Working
 
-The `led_status()` function in `ledstatus.c` switches the active-low LED ON when either condition is true:
+The supplied flowchart describes the following program sequence:
 
-- The RTC hour is greater than 17 (after 5 PM), or less than 7 (before 7 AM); **or**
-- The measured ADC voltage is greater than 1.9 V.
+1. **Initialize LPC2148:** Start the microcontroller application.
+2. **Initialize RTC and ADC:** Set up the real-time clock and analog-to-digital converter.
+3. **Initialize LCD, keypad, Timer0, and EINT0:** Prepare the user interface, timer, and external interrupt.
+4. **Read RTC time:** Obtain the current time from the RTC.
+5. **Display time on LCD:** Show the current time to the user.
+6. **Check EINT0:** If EINT0 is pressed, enter the RTC editing routine. After editing, return to the main sequence. If it is not pressed, continue.
+7. **Read LDR ADC value:** Measure the ambient-light level through the ADC.
+8. **Check the RTC time window:** The flowchart checks whether the RTC hour is between 18 and 23, or between 0 and 6.
+9. **Control the LED:** If the time condition is false, the flowchart switches the LED OFF. If the time condition is true, it checks whether the LDR voltage is greater than 1.9 V. A voltage greater than 1.9 V switches the LED ON; otherwise, the LED is switched OFF.
+10. **Repeat:** Continue reading the time and ambient-light level in the main loop.
 
-Otherwise, the LED is switched OFF.
+### Flowchart decision logic
 
-The LED output is connected in the code to **P0.0**. The LDR ADC setup is called with channel argument `1` in `maiin.c`; the comment in that file identifies the LDR input as AD0.0 on P0.27. Verify the actual board wiring and ADC channel configuration before testing.
+According to the supplied flowchart, the LED turns ON only when **both** conditions are satisfied:
 
-## Keypad and Interrupt Interface
+- RTC hour is in the specified night-time window: 18–23 or 0–6.
+- LDR voltage is greater than 1.9 V.
 
-- The keypad driver uses a 4×4 lookup table.
-- The EINT0 setup configures **P0.1** as the external interrupt input, with falling-edge triggering.
-- The interrupt service routine sets a flag. The main loop checks this flag and calls the RTC edit routine.
-- The edit menu provides options for hours, minutes, seconds, and exit.
+If either condition is not satisfied, the flowchart leads to LED OFF.
+
+> **Important implementation check:** The existing source-code description in this README records the `led_status()` condition as an OR condition (time window OR ADC voltage above 1.9 V), whereas the supplied flowchart shows a sequential AND condition (time window AND LDR voltage above 1.9 V). Confirm the actual condition in `CODE/ledstatus.c` and decide which behaviour is intended before the final hardware demonstration.
+
+## 7. RTC Editing, Keypad, and Interrupt
+
+- The keypad driver uses a 4×4 key layout.
+- EINT0 is used to request entry into the RTC editing routine.
+- The interrupt service routine sets a flag; the main loop checks that flag and invokes the editing routine.
+- The editing menu provides options for hours, minutes, seconds, and exit.
 - The supplied edit routine validates hours in the range 0–23 and minutes/seconds in the range 0–59.
 
-## Implementation Notes
+The supplied EINT implementation configures P0.1 as the external interrupt input with falling-edge triggering. Confirm the board wiring before testing.
 
-The README is based on the uploaded project abstract and the contents of the supplied ZIP archive. The following points are important when building or extending the project:
+## 8. Flashing the LPC2148 Using Flash Magic
 
-1. **RTC and ADC implementation files are not included in the ZIP.** The code declares or calls `init_rtc()`, `rtc_lcd()`, `init_adc()`, and `adc()`, but their function definitions are not present in the supplied C files. The project will need the corresponding implementation files (or equivalent function definitions) before it can be expected to build and link successfully.
-2. The abstract describes configurable streetlight ON Time and OFF Time. The supplied `edit.c` implementation edits only the RTC hour, minute, and second fields; it does not implement separate user-configurable streetlight ON/OFF schedule values.
-3. The abstract mentions editing date/day/month/year. Those editing functions are not present in the supplied `edit.c` file.
-4. The abstract lists a buzzer, but the supplied source archive does not contain a visible buzzer-control routine.
-5. Check the keypad timeout and exit handling in `kpm2.c` and `edit.c` during testing. The menu's displayed exit option and the current timeout/exit handling should be verified on the target hardware.
+The supplied Flash Magic screenshot shows the configuration used to prepare and program the LPC2148.
 
-These are observations about the uploaded files, not claims that the missing features cannot exist in another version of the project.
+### Step 1 – Communications
 
-## Build and Flashing
+The screenshot shows these communication settings:
 
-The supplied archive does not include a Keil project/workspace file or a complete set of source implementations, so a fully verified build procedure cannot be provided from these files alone.
+| Setting | Value shown |
+|---|---|
+| COM Port | COM1 |
+| Baud Rate | 7200 |
+| Device | LPC2148 |
+| Interface | None (ISP) |
+| Oscillator Frequency | 12.000000 MHz |
 
-General workflow:
+Select the COM port assigned to your board. The COM port and baud rate may differ on another computer or board setup.
 
-1. Open Keil µVision and create or configure an LPC2148/ARM7 project.
-2. Add the supplied C source files and `Startup.s` to the project.
-3. Ensure the LPC21xx device support/header files are available to the compiler.
-4. Add the missing RTC and ADC function implementations.
+### Step 2 – Erase
+
+The erase panel shows the flash block list, with block 5 selected in the list. The **Erase all Flash + Code Rd Prot** option is checked, while **Erase blocks used by Hex File** is unchecked.
+
+**Caution:** Erasing all flash removes the existing contents of the device. Confirm that this is intended before starting the operation.
+
+### Step 3 – Select the HEX file
+
+The screenshot shows a HEX file selected for programming:
+
+`smart_lab_guardian.hex`
+
+Browse to the HEX file generated by your Keil project. The file name and location must match the firmware you intend to program; do not select an unrelated HEX file.
+
+### Step 4 – Programming options
+
+The screenshot shows:
+
+- **Verify after programming:** Enabled
+- **Set Code Read Prot:** Disabled
+- **Fill unused Flash:** Disabled
+- **Gen block checksums:** Disabled / unavailable in the shown configuration
+- **Execute:** Disabled / unavailable in the shown configuration
+
+Verification checks the programmed contents after the programming operation.
+
+### Step 5 – Start
+
+After checking the device, communication settings, erase selection, HEX file, and options, click **Start** to begin programming. Wait for Flash Magic to report the operation result before resetting or disconnecting the board.
+
+## 9. LED Control Details in the Source
+
+The existing project documentation describes `led_status()` in `ledstatus.c` as controlling an active-low LED output on **P0.0**. It describes the LED as ON when the RTC hour is greater than 17 or less than 7, or when the measured ADC voltage is greater than 1.9 V.
+
+The main source calls ADC initialization with channel argument `1`; a source comment identifies the LDR input as AD0.0 on P0.27. Verify the ADC channel selection and physical wiring against the target board. The code description and flowchart logic differ as noted in Section 6.
+
+## 10. Build and Programming Workflow
+
+1. Open Keil µVision and create or configure an LPC2148 / ARM7 project.
+2. Add the required source files from `CODE/` to the project.
+3. Add the required startup code and LPC21xx device support files for the target.
+4. Check that all called peripheral functions have their implementations included.
 5. Configure the target clock, memory, and linker settings for the actual LPC2148 board.
-6. Build the project and resolve any compiler/linker errors.
-7. Use Flash Magic to program the generated firmware onto the board.
-8. Verify LCD, keypad, interrupt, RTC, ADC/LDR, and LED operation on the hardware.
+6. Build the project and resolve compiler or linker errors.
+7. Generate the HEX output file.
+8. Open Flash Magic and configure the communication and device settings.
+9. Select the correct HEX file and program the microcontroller.
+10. Verify RTC, LCD, keypad, EINT0, ADC/LDR, and LED operation on the hardware.
 
-Pin assignments and peripheral configuration must match the actual circuit. Do not assume the software comments alone are a complete wiring specification.
+Pin assignments, oscillator settings, and peripheral configuration must match the actual circuit and board.
 
-## Expected Outcome
+## 11. Implementation Notes
 
-When the required peripheral implementations and hardware connections are in place, the system is intended to demonstrate automatic streetlight control using time information and ambient illumination. The LCD provides a basic interface for monitoring time and LED status, while the keypad and external interrupt provide a way to edit RTC time.
+- The project source calls RTC and ADC functions such as `init_rtc()`, `rtc_lcd()`, `init_adc()`, and `adc()`. Confirm that their implementations are present in the project build; if not, add the required source files.
+- The flowchart describes a night-time check followed by an LDR threshold check. Compare this with the actual Boolean condition in `ledstatus.c` before deciding the final intended behaviour.
+- The abstract mentions configurable streetlight ON/OFF times and date-related settings. The supplied editing routine should be checked before claiming those features are implemented.
+- A buzzer is listed in the hardware requirements, but its control routine should be confirmed in the source before describing it as an implemented feature.
+- Test keypad exit and timeout behaviour on the target hardware.
 
-## Project Reference
+These notes distinguish the intended project description from what should be verified in the current source and hardware.
 
-The project abstract is titled **“Adaptive Street Light Control Using Time and Environmental Illumination.”** It describes the objective, block diagram, hardware/software requirements, and intended workflow.
+## 12. Expected Outcome
+
+After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
 
 ---
