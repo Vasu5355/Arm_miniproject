@@ -255,6 +255,60 @@ Pin assignments, oscillator settings, and peripheral configuration must match th
 These notes distinguish the intended project description from what should be verified in the current source and hardware.
 
 ---
+16. Important Implementation Details
+This section describes what the uploaded source code currently implements.
+
+ADC Configuration
+The main program calls:
+
+Init_adc(1);
+This selects ADC0 channel 1.
+
+The ADC input is configured on P0.28 / AD0.1.
+
+The ADC uses software-controlled conversion. The program starts a conversion, waits for the DONE bit, reads the 10-bit result, and converts it into voltage.
+
+ADC Reading Frequency
+The main loop repeatedly calls:
+
+led_status();
+Inside this function, the program calls:
+
+float adc_val = adc();
+Therefore, the LDR is sampled repeatedly as the main loop runs. The source code does not configure a fixed periodic ADC sampling interval.
+
+RTC Configuration
+The RTC is configured to use the external 32.768 kHz crystal.
+
+The RTC is enabled using the Clock Control Register.
+
+LED Control
+The streetlight output uses P0.0 and is active-low.
+
+The LED is ON when the RTC hour is within the permitted period and the LDR voltage is greater than 1.9 V.
+
+External Interrupt
+EINT0 is configured on P0.1.
+
+The interrupt service routine sets the flag variable. The main loop checks this flag and enters the RTC editing function.
+
+Timer0
+Timer0 is used by the keypad scanning code to limit the wait for a key press. The current keypad code starts a 10-second timer while waiting for input.
+
+RTC Editing
+The keypad menu allows editing of the RTC hour, minute, and second registers.
+
+The current source code does not provide a separate keypad menu for changing the streetlight operating hours. The operating period is currently fixed in led_status.c.
+
+Features Not Yet Implemented in the Uploaded Source
+The following should not be considered implemented features unless additional code is added:
+
+Automatic seasonal sunrise and sunset calculation.
+A separate user-configurable streetlight schedule.
+A buzzer control routine.
+A wireless monitoring or mobile application interface.
+Hardware burst-mode ADC sampling.
+The system currently adapts to illumination changes through the LDR within its fixed RTC operating period.
 
 ## 12. Troubleshooting
 
