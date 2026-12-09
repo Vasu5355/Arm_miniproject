@@ -169,6 +169,29 @@ This block diagram groups the inputs, LPC2148 processing section, and outputs. T
 - The editing menu provides options for hours, minutes, seconds, and exit.
 - The supplied edit routine validates hours in the range 0–23 and minutes/seconds in the range 0–59.
 
+The system supports RTC editing using the external interrupt and keypad.
+
+1. Press the button connected to EINT0.
+2. The external interrupt service routine sets a flag.
+3. The main program detects the flag and opens the RTC editing menu.
+4. Use the keypad to select the value to edit:
+   - `1` – Edit hours
+   - `2` – Edit minutes
+   - `3` – Edit seconds
+   - `4` – Exit
+5. Enter the required value using the keypad.
+6. The program validates the entered value before updating the RTC register.
+
+Valid ranges:
+
+| RTC Field | Valid Range |
+|---|---|
+| Hours | 0–23 |
+| Minutes | 0–59 |
+| Seconds | 0–59 |
+
+The keypad uses Timer0 to implement a key-entry timeout.
+
 The supplied EINT implementation configures P0.1 as the external interrupt input with falling-edge triggering. Confirm the board wiring before testing.
 
 ## 8. Flashing the LPC2148 Using Flash Magic
