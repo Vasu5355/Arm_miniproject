@@ -137,7 +137,7 @@ This diagram gives the high-level view of the controller and its peripheral modu
 
 ![LPC2148 street-light system block diagram](block_diagram_street_light.png)
 
-#### LCD wiring and contrast adjustment
+## LCD wiring and contrast adjustment
 
 The circuit image shows the character LCD connected to the controller, with a potentiometer used to adjust display contrast. In this project, the LCD uses an 8-bit data bus on P0.8–P0.15, with RS on P0.16, RW on P0.17, and EN on P0.18. These assignments are defined in `CODE/lcd_definesh.h`. The LCD is initialized and written by `CODE/lcd.c`; it displays the RTC time, menu prompts, and LED status.
 
