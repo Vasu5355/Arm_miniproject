@@ -140,5 +140,3 @@ When the required peripheral implementations and hardware connections are in pla
 The project abstract is titled **“Adaptive Street Light Control Using Time and Environmental Illumination.”** It describes the objective, block diagram, hardware/software requirements, and intended workflow.
 
 ---
-
-*README prepared from the project abstract and source archive provided with this repository.*
