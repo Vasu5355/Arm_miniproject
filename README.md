@@ -254,13 +254,9 @@ Pin assignments, oscillator settings, and peripheral configuration must match th
 
 These notes distinguish the intended project description from what should be verified in the current source and hardware.
 
-## 12. Expected Outcome
-
-After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
-
 ---
 
-## Troubleshooting
+## 12. Troubleshooting
 
 | **Problem**                     | **Possible Cause**                                              | **Suggested Check**                                            |
 | ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -275,3 +271,6 @@ After the firmware, peripheral implementations, and hardware connections are con
 | Keypad input times out          | No key press detected within the configured time                | Check keypad connections and Timer0 operation                  |
 | Programming fails               | Incorrect COM port or boot configuration                        | Check the UART connection, boot mode, and Flash Magic settings |
 
+## 12. Expected Outcome
+
+After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
