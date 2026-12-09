@@ -295,7 +295,7 @@ The interrupt service routine sets the flag variable. The main loop checks this 
 ## Timer0
 Timer0 is used by the keypad scanning code to limit the wait for a key press. The current keypad code starts a 10-second timer while waiting for input.
 
-## RTC Editing
+### RTC Editing
 The keypad menu allows editing of the RTC hour, minute, and second registers.
 
 The current source code does not provide a separate keypad menu for changing the streetlight operating hours. The operating period is currently fixed in led_status.c.
