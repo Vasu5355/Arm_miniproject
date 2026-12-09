@@ -131,7 +131,7 @@ If either condition is not satisfied, the flowchart leads to LED OFF.
 
 The following images are the project’s actual uploaded reference images. They are embedded here in the relevant hardware sections; the image files remain in the repository root, as uploaded.
 
-#### LPC2148 street-light system block diagram
+## LPC2148 street-light system block diagram
 
 This diagram gives the high-level view of the controller and its peripheral modules. The LPC2148 is the central processing unit: it receives time information from the RTC, ambient-light information from the LDR/ADC, and user commands from the keypad or external interrupt. It then updates the LCD and controls the streetlight LED. The diagram is a functional overview; use the pin definitions in the source files for exact wiring.
 
@@ -143,19 +143,19 @@ The circuit image shows the character LCD connected to the controller, with a po
 
 ![LCD wiring schematic](723726322-924e873f-34c6-4577-aa53-63307908594d.png)
 
-#### 4×4 matrix keypad
+## 4×4 matrix keypad
 
 The keypad is the user-input interface used by the RTC editing menu. The firmware scans four row lines and four column lines to identify a pressed key. The project assigns rows to P1.16–P1.19 and columns to P1.20–P1.23, as defined in `CODE/kpm_defines.h`. The key layout and scanning logic are implemented in `CODE/kpm2.c`; detected numeric keys are used to enter hour, minute, or second values.
 
 ![4x4 matrix keypad](725308958-8e63b7c0-1e2e-4e43-9a48-87f0062c739c.png)
 
-#### 16×2 LCD module
+## 16×2 LCD module
 
 The 16×2 LCD is the system’s visual output device. It presents the current RTC time and the LED state, and provides prompts while the user edits the RTC through the keypad. The LCD interface is connected to LPC2148 GPIO pins according to the definitions in `CODE/lcd_definesh.h`.
 
 ![16x2 LCD module](725312576-d36db12e-eeac-4519-9d1f-c1f3751cdbdd.png)
 
-#### Complete controller and peripheral block diagram
+## Complete controller and peripheral block diagram
 
 This block diagram groups the inputs, LPC2148 processing section, and outputs. The RTC provides hour/minute data; the LDR supplies an analog light-level signal to the ADC; the keypad and EINT0 switch provide user interaction. The microcontroller executes the time-and-light decision logic, sends time/status information to the LCD, and drives the LED output. The power supply must provide the voltage levels required by the controller and peripheral modules.
 
@@ -295,7 +295,7 @@ The interrupt service routine sets the flag variable. The main loop checks this 
 ## Timer0
 Timer0 is used by the keypad scanning code to limit the wait for a key press. The current keypad code starts a 10-second timer while waiting for input.
 
-### RTC Editing
+## RTC Editing
 The keypad menu allows editing of the RTC hour, minute, and second registers.
 
 The current source code does not provide a separate keypad menu for changing the streetlight operating hours. The operating period is currently fixed in led_status.c.
