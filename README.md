@@ -258,7 +258,7 @@ These notes distinguish the intended project description from what should be ver
 ## 12. Important Implementation Details
 This section describes what the uploaded source code currently implements.
 
-# ADC Configuration
+## ADC Configuration
 The main program calls:
 
 Init_adc(1);
@@ -268,7 +268,7 @@ The ADC input is configured on P0.28 / AD0.1.
 
 The ADC uses software-controlled conversion. The program starts a conversion, waits for the DONE bit, reads the 10-bit result, and converts it into voltage.
 
-# ADC Reading Frequency
+## ADC Reading Frequency
 The main loop repeatedly calls:
 
 led_status();
@@ -277,30 +277,30 @@ Inside this function, the program calls:
 float adc_val = adc();
 Therefore, the LDR is sampled repeatedly as the main loop runs. The source code does not configure a fixed periodic ADC sampling interval.
 
-# RTC Configuration
+## RTC Configuration
 The RTC is configured to use the external 32.768 kHz crystal.
 
 The RTC is enabled using the Clock Control Register.
 
-# LED Control
+## LED Control
 The streetlight output uses P0.0 and is active-low.
 
 The LED is ON when the RTC hour is within the permitted period and the LDR voltage is greater than 1.9 V.
 
-# External Interrupt
+## External Interrupt
 EINT0 is configured on P0.1.
 
 The interrupt service routine sets the flag variable. The main loop checks this flag and enters the RTC editing function.
 
-# Timer0
+## Timer0
 Timer0 is used by the keypad scanning code to limit the wait for a key press. The current keypad code starts a 10-second timer while waiting for input.
 
-# RTC Editing
+## RTC Editing
 The keypad menu allows editing of the RTC hour, minute, and second registers.
 
 The current source code does not provide a separate keypad menu for changing the streetlight operating hours. The operating period is currently fixed in led_status.c.
 
-# Features Not Yet Implemented in the Uploaded Source
+## Features Not Yet Implemented in the Uploaded Source
 The following should not be considered implemented features unless additional code is added:
 
 Automatic seasonal sunrise and sunset calculation.
