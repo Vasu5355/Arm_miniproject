@@ -92,10 +92,6 @@ The filename `maiin.c` is intentionally shown as it appears in the repository.
 
 ## 6. System Flowchart and Working
 
-The system flowchart below illustrates the complete control sequence, including initialization, RTC display, EINT0-based RTC editing, LDR measurement, and LED control.
-
-![System flowchart](Reference_images/system_flowchart.png)
-
 The supplied flowchart describes the following program sequence:
 
 1. **Initialize LPC2148:** Start the microcontroller application.
@@ -131,10 +127,6 @@ If either condition is not satisfied, the flowchart leads to LED OFF.
 The supplied EINT implementation configures P0.1 as the external interrupt input with falling-edge triggering. Confirm the board wiring before testing.
 
 ## 8. Flashing the LPC2148 Using Flash Magic
-
-The screenshot below shows the Flash Magic configuration used as a reference when preparing to program the LPC2148.
-
-![Flash Magic configuration](Reference_images/flash_magic_configuration.png)
 
 The supplied Flash Magic screenshot shows the configuration used to prepare and program the LPC2148.
 
