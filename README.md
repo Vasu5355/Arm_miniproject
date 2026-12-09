@@ -28,7 +28,6 @@ The project abstract lists the following hardware:
 - 4×4 matrix keypad
 - LED / streetlight LED module
 - LDR (Light Dependent Resistor)
-- Buzzer
 
 **Implementation note:** The supplied source files show LCD, keypad, RTC-related, ADC/LDR, interrupt, and LED-control interfaces. A buzzer is listed in the abstract, but a buzzer-control routine is not visible in the supplied source files.
 
