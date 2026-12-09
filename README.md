@@ -42,12 +42,26 @@ The source code includes `LPC21xx.h` for LPC214x register definitions.
 
 ## 5. Repository Structure
 
-The current GitHub repository keeps the project source files inside the `CODE/` directory. The root contains the README file and the code folder.
+The repository separates source code, project documentation, and visual references. The five newly added hardware/architecture images, together with the flowchart and Flash Magic reference screenshots, are stored in `Reference_images/`. The project report PDF is stored in `project overview/`.
 
 ```text
 Arm_miniproject/
 ├── README.md
-└── CODE/
+├── CODE/
+│   └── (Embedded C source and header files)
+├── Reference_images/
+│   ├── system_flowchart.png
+│   ├── flash_magic_configuration.png
+│   ├── lpc2148_architecture_block_diagram.png
+│   ├── system_block_diagram.png
+│   ├── lcd_wiring_schematic.png
+│   ├── keypad_4x4_module.png
+│   └── lcd_16x2_module.png
+└── project overview/
+    └── Adaptive Street Light Control Using Time and Environmental Illumination.pdf
+
+<!-- CODE directory contents are listed below. -->
+<!--
     ├── FILES
     ├── defines.h
     ├── delay.c
@@ -69,7 +83,7 @@ Arm_miniproject/
     ├── ledstatus.h
     ├── maiin.c
     └── types.h
-```
+-->```
 
 ### Source file responsibilities
 
@@ -119,7 +133,40 @@ If either condition is not satisfied, the flowchart leads to LED OFF.
 
 > **Important implementation check:** The existing source-code description in this README records the `led_status()` condition as an OR condition (time window OR ADC voltage above 1.9 V), whereas the supplied flowchart shows a sequential AND condition (time window AND LDR voltage above 1.9 V). Confirm the actual condition in `CODE/ledstatus.c` and decide which behaviour is intended before the final hardware demonstration.
 
-## 7. RTC Editing, Keypad, and Interrupt
+
+## 7. System Architecture and Hardware Reference Images
+
+### 7.1 Overall System Block Diagram
+
+The block diagram presents the major input, processing, and output sections of the adaptive street-light controller. The RTC supplies time information, the LDR sensor provides an analog representation of ambient illumination, and the keypad/external interrupt provide user interaction. The LPC2148 processes these inputs and drives the LCD status display and streetlight LED output.
+
+![LPC2148 system block diagram](Reference_images/lpc2148_architecture_block_diagram.png)
+
+### 7.2 Functional Hardware Interconnection
+
+This second architecture view emphasizes the connection of the 4×4 keypad, EINT0 switch, LDR input, RTC, LCD, and LED to the LPC2148. It gives a quick visual overview of how the peripherals communicate with the microcontroller. Treat the labels as a functional overview; verify actual pin assignments against the circuit and source code before wiring.
+
+![Adaptive street-light hardware block diagram](Reference_images/system_block_diagram.png)
+
+### 7.3 LCD Interface Circuit
+
+The schematic illustrates a 16×2 character LCD connection with a contrast-adjustment potentiometer. The potentiometer changes the LCD contrast so that displayed characters remain readable. The LCD is used by the project to present RTC information and the streetlight operating status. Confirm the LCD control/data pin mapping with the LCD driver definitions in `CODE/`.
+
+![LCD interface wiring schematic](Reference_images/lcd_wiring_schematic.png)
+
+### 7.4 4×4 Matrix Keypad
+
+The 4×4 matrix keypad provides a compact user-input interface. Its row and column arrangement allows the controller to identify pressed keys using keypad scanning logic. In this project, the keypad is associated with the RTC editing menu, allowing the user to select and enter time values. The keypad driver and key definitions are maintained in `CODE/kpm2.c`, `CODE/kpm.h`, and `CODE/kpm_defines.h`.
+
+![4x4 matrix keypad module](Reference_images/keypad_4x4_module.png)
+
+### 7.5 16×2 LCD Module
+
+The 16×2 LCD module is the visual output interface for the embedded controller. It can display the current RTC time, menu prompts during time editing, and the streetlight status. The LCD driver implementation and interface definitions are maintained in `CODE/lcd.c`, `CODE/lcd.h`, and `CODE/lcd_definesh.h`.
+
+![16x2 character LCD module](Reference_images/lcd_16x2_module.png)
+
+## 8. RTC Editing, Keypad, and Interrupt
 
 - The keypad driver uses a 4×4 key layout.
 - EINT0 is used to request entry into the RTC editing routine.
@@ -129,7 +176,7 @@ If either condition is not satisfied, the flowchart leads to LED OFF.
 
 The supplied EINT implementation configures P0.1 as the external interrupt input with falling-edge triggering. Confirm the board wiring before testing.
 
-## 8. Flashing the LPC2148 Using Flash Magic
+## 9. Flashing the LPC2148 Using Flash Magic
 
 The Flash Magic configuration screenshot is shown below for reference.
 
@@ -181,13 +228,13 @@ Verification checks the programmed contents after the programming operation.
 
 After checking the device, communication settings, erase selection, HEX file, and options, click **Start** to begin programming. Wait for Flash Magic to report the operation result before resetting or disconnecting the board.
 
-## 9. LED Control Details in the Source
+## 10. LED Control Details in the Source
 
 The existing project documentation describes `led_status()` in `ledstatus.c` as controlling an active-low LED output on **P0.0**. It describes the LED as ON when the RTC hour is greater than 17 or less than 7, or when the measured ADC voltage is greater than 1.9 V.
 
 The main source calls ADC initialization with channel argument `1`; a source comment identifies the LDR input as AD0.0 on P0.27. Verify the ADC channel selection and physical wiring against the target board. The code description and flowchart logic differ as noted in Section 6.
 
-## 10. Build and Programming Workflow
+## 11. Build and Programming Workflow
 
 1. Open Keil µVision and create or configure an LPC2148 / ARM7 project.
 2. Add the required source files from `CODE/` to the project.
@@ -202,7 +249,7 @@ The main source calls ADC initialization with channel argument `1`; a source com
 
 Pin assignments, oscillator settings, and peripheral configuration must match the actual circuit and board.
 
-## 11. Implementation Notes
+## 12. Implementation Notes
 
 - The project source calls RTC and ADC functions such as `init_rtc()`, `rtc_lcd()`, `init_adc()`, and `adc()`. Confirm that their implementations are present in the project build; if not, add the required source files.
 - The flowchart describes a night-time check followed by an LDR threshold check. Compare this with the actual Boolean condition in `ledstatus.c` before deciding the final intended behaviour.
@@ -212,7 +259,7 @@ Pin assignments, oscillator settings, and peripheral configuration must match th
 
 These notes distinguish the intended project description from what should be verified in the current source and hardware.
 
-## 12. Expected Outcome
+## 13. Expected Outcome
 
 After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
 
