@@ -259,3 +259,19 @@ These notes distinguish the intended project description from what should be ver
 After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
 
 ---
+
+## Troubleshooting
+
+| **Problem**                     | **Possible Cause**                                              | **Suggested Check**                                            |
+| ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| LCD is blank                    | Incorrect connections or initialization                         | Check LCD power, contrast, RS, RW, EN, and data pins           |
+| RTC time is not updating        | Crystal or RTC configuration issue                              | Check the 32.768 kHz crystal and RTC clock configuration       |
+| RTC time resets after power OFF | Backup supply not connected or not working                      | Check the RTC backup battery and VBAT connection               |
+| ADC value is not changing       | Incorrect ADC pin or LDR wiring                                 | Verify P0.28 / AD0.1 against `Init_adc(1)`                     |
+| LED is always OFF               | RTC condition or LDR threshold not satisfied                    | Check the displayed time and ADC voltage                       |
+| LED is always ON                | ADC voltage remains above threshold during the permitted period | Check the LDR voltage-divider circuit and threshold            |
+| Keypad is not responding        | Incorrect row or column wiring                                  | Verify P1.16–P1.23 connections                                 |
+| RTC edit button is not working  | Incorrect EINT0 wiring or configuration                         | Check the button connection to P0.1                            |
+| Keypad input times out          | No key press detected within the configured time                | Check keypad connections and Timer0 operation                  |
+| Programming fails               | Incorrect COM port or boot configuration                        | Check the UART connection, boot mode, and Flash Magic settings |
+
