@@ -344,3 +344,11 @@ The system currently adapts to illumination changes through the LDR within its f
 ## 12. Expected Outcome
 
 After the firmware, peripheral implementations, and hardware connections are configured correctly, the project is intended to demonstrate automatic streetlight control using RTC time and ambient-light information. The LCD provides time and status information, while the keypad and EINT0 provide a user interface for RTC editing.
+
+## Author and Contributions
+
+**Vasu Gajivelli**
+
+Embedded Systems | ARM7 | Embedded C | Microcontrollers | IoT
+
+- LinkedIn: [linkedin.com/in/vasu-gajivelli-1a8860321](https://linkedin.com/in/vasu-gajivelli-1a8860321)
