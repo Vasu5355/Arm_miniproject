@@ -152,9 +152,9 @@ The 16×2 LCD is the system’s visual output device. It presents the current RT
 
 This reference image relates to the LDR and RTC editing hardware. The controller receives ambient-light information from the LDR and time information from the RTC. The RTC provides hour/minute data; the LDR supplies an analog light-level signal to the ADC; the keypad and EINT0 switch provide user interaction. The microcontroller executes the time-and-light decision logic, sends time/status information to the LCD, and drives the LED output. The power supply must provide the voltage levels required by the controller and peripheral modules.
 
-![LDR and RTC editing reference](https://github.com/user-attachments/assets/3c23ac13-b98f-4504-9c77-ed925ef96aa0)
-
 ## 7. RTC Editing, Keypad, and Interrupt
+
+![LDR and RTC editing reference](https://github.com/user-attachments/assets/3c23ac13-b98f-4504-9c77-ed925ef96aa0)
 
 - The keypad driver uses a 4×4 key layout.
 - EINT0 is used to request entry into the RTC editing routine.
