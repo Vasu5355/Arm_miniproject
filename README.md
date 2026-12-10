@@ -42,19 +42,13 @@ The source code includes `LPC21xx.h` for LPC214x register definitions.
 
 ## 5. Repository Structure
 
-The project source files are kept inside `CODE/`. The five hardware reference images are retained in the repository root and embedded in the relevant README sections below. The flowchart and Flash Magic screenshots remain in `Reference_images/`.
+The project source files are kept inside `CODE/`. The five reference images are embedded below using GitHub-hosted image URLs. They are not stored in the repository, so the `Reference_images/` folder remains available for future images.
 
 ```text
 Arm_miniproject/
 ├── README.md
-├── block_diagram_street_light.png
-├── 723726322-924e873f-34c6-4577-aa53-63307908594d.png
-├── 725308958-8e63b7c0-1e2e-4e43-9a48-87f0062c739c.png
-├── 725312576-d36db12e-eeac-4519-9d1f-c1f3751cdbdd.png
-├── 735226009-e3fb0cde-7c20-442b-891d-06e72596612e.png
 ├── Reference_images/
-│   ├── system_flowchart.png
-│   └── flash_magic_configuration.png
+│   └── (reserved for future reference images)
 └── CODE/
     ├── FILES
     ├── defines.h
@@ -101,7 +95,7 @@ The filename `maiin.c` is intentionally shown as it appears in the repository.
 
 The system flowchart below illustrates the complete control sequence, including initialization, RTC display, EINT0-based RTC editing, LDR measurement, and LED control.
 
-![System flowchart](Reference_images/system_flowchart.png)
+![System flowchart](https://github.com/user-attachments/assets/b04ff584-2a5b-41e4-b3a5-f27500049b28)
 
 The supplied flowchart describes the following program sequence:
 
@@ -129,37 +123,37 @@ If either condition is not satisfied, the flowchart leads to LED OFF.
 
 ### Hardware connection reference images
 
-The following images are the project’s actual uploaded reference images. They are embedded here in the relevant hardware sections; the image files remain in the repository root, as uploaded.
+The following images are embedded in the relevant hardware sections using GitHub-hosted URLs. The image files are not stored in the repository.
 
 ## LPC2148 street-light system block diagram
 
 This diagram gives the high-level view of the controller and its peripheral modules. The LPC2148 is the central processing unit: it receives time information from the RTC, ambient-light information from the LDR/ADC, and user commands from the keypad or external interrupt. It then updates the LCD and controls the streetlight LED. The diagram is a functional overview; use the pin definitions in the source files for exact wiring.
 
-![LPC2148 street-light system block diagram](block_diagram_street_light.png)
+![LDR and RTC editing reference](https://github.com/user-attachments/assets/3c23ac13-b98f-4504-9c77-ed925ef96aa0)
 
 ## LCD wiring and contrast adjustment
 
-The circuit image shows the character LCD connected to the controller, with a potentiometer used to adjust display contrast. In this project, the LCD uses an 8-bit data bus on P0.8–P0.15, with RS on P0.16, RW on P0.17, and EN on P0.18. These assignments are defined in `CODE/lcd_definesh.h`. The LCD is initialized and written by `CODE/lcd.c`; it displays the RTC time, menu prompts, and LED status.
+The LCD reference image shows the character display used by the controller. In this project, the LCD uses an 8-bit data bus on P0.8–P0.15, with RS on P0.16, RW on P0.17, and EN on P0.18. These assignments are defined in `CODE/lcd_definesh.h`. The LCD is initialized and written by `CODE/lcd.c`; it displays the RTC time, menu prompts, and LED status.
 
-![LCD wiring schematic](723726322-924e873f-34c6-4577-aa53-63307908594d.png)
+![LCD display](https://github.com/user-attachments/assets/3923ea8a-d2b1-4a97-975d-2a8ca0451be6)
 
 ## 4×4 matrix keypad
 
 The keypad is the user-input interface used by the RTC editing menu. The firmware scans four row lines and four column lines to identify a pressed key. The project assigns rows to P1.16–P1.19 and columns to P1.20–P1.23, as defined in `CODE/kpm_defines.h`. The key layout and scanning logic are implemented in `CODE/kpm2.c`; detected numeric keys are used to enter hour, minute, or second values.
 
-![4x4 matrix keypad](725308958-8e63b7c0-1e2e-4e43-9a48-87f0062c739c.png)
+![4x4 matrix keypad component](https://github.com/user-attachments/assets/a65724ef-62ce-4351-bd86-6d457463da5e)
 
 ## 16×2 LCD module
 
 The 16×2 LCD is the system’s visual output device. It presents the current RTC time and the LED state, and provides prompts while the user edits the RTC through the keypad. The LCD interface is connected to LPC2148 GPIO pins according to the definitions in `CODE/lcd_definesh.h`.
 
-![16x2 LCD module](725312576-d36db12e-eeac-4519-9d1f-c1f3751cdbdd.png)
+![16x2 LCD display](https://github.com/user-attachments/assets/3923ea8a-d2b1-4a97-975d-2a8ca0451be6)
 
 ## Complete controller and peripheral block diagram
 
-This block diagram groups the inputs, LPC2148 processing section, and outputs. The RTC provides hour/minute data; the LDR supplies an analog light-level signal to the ADC; the keypad and EINT0 switch provide user interaction. The microcontroller executes the time-and-light decision logic, sends time/status information to the LCD, and drives the LED output. The power supply must provide the voltage levels required by the controller and peripheral modules.
+This reference image relates to the LDR and RTC editing hardware. The controller receives ambient-light information from the LDR and time information from the RTC. The RTC provides hour/minute data; the LDR supplies an analog light-level signal to the ADC; the keypad and EINT0 switch provide user interaction. The microcontroller executes the time-and-light decision logic, sends time/status information to the LCD, and drives the LED output. The power supply must provide the voltage levels required by the controller and peripheral modules.
 
-![Controller and peripheral block diagram](735226009-e3fb0cde-7c20-442b-891d-06e72596612e.png)
+![LDR and RTC editing reference](https://github.com/user-attachments/assets/3c23ac13-b98f-4504-9c77-ed925ef96aa0)
 
 ## 7. RTC Editing, Keypad, and Interrupt
 
@@ -198,7 +192,7 @@ The supplied EINT implementation configures P0.1 as the external interrupt input
 
 The Flash Magic configuration screenshot is shown below for reference.
 
-![Flash Magic configuration](Reference_images/flash_magic_configuration.png)
+![Flash Magic configuration](https://github.com/user-attachments/assets/7d9d0962-bd10-4a24-b3e8-f723aa49aaab)
 
 The supplied Flash Magic screenshot shows the configuration used to prepare and program the LPC2148.
 
