@@ -129,7 +129,6 @@ The following images are embedded in the relevant hardware sections using GitHub
 
 This diagram gives the high-level view of the controller and its peripheral modules. The LPC2148 is the central processing unit: it receives time information from the RTC, ambient-light information from the LDR/ADC, and user commands from the keypad or external interrupt. It then updates the LCD and controls the streetlight LED. The diagram is a functional overview; use the pin definitions in the source files for exact wiring.
 
-![LDR and RTC editing reference](https://github.com/user-attachments/assets/3c23ac13-b98f-4504-9c77-ed925ef96aa0)
 
 ## LCD wiring and contrast adjustment
 
