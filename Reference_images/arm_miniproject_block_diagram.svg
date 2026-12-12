@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#111"/></marker>
+ <marker id="red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b91c1c"/></marker>
+ <style>
+ .title{font:700 29px Arial;fill:#12345a}.sub{font:700 25px Arial;fill:white}.head{font:700 22px Arial;fill:#111}.txt{font:18px Arial;fill:#111}.small{font:16px Arial;fill:#111}.box{stroke-width:2;rx:12}.signal{stroke:#111;stroke-width:3;fill:none;marker-end:url(#arrow)}.power{stroke:#b91c1c;stroke-width:3;fill:none;marker-end:url(#red)}.inner{fill:none;stroke:#222;stroke-width:1.8;stroke-dasharray:8 5;rx:12}
+ </style>
+</defs>
+<rect width="1536" height="1024" fill="#fff"/>
+<text x="768" y="42" text-anchor="middle" class="title">ADAPTIVE STREET LIGHT CONTROL USING TIME AND ENVIRONMENTAL ILLUMINATION</text>
+<rect x="610" y="58" width="316" height="52" rx="10" fill="#123b68"/><text x="768" y="93" text-anchor="middle" class="sub">BLOCK DIAGRAM</text>
+
+<!-- left inputs -->
+<rect x="80" y="135" width="228" height="140" fill="#fff8dc" stroke="#b58a00" class="box"/>
+<text x="194" y="185" text-anchor="middle" class="head">LDR Sensor</text><text x="194" y="216" text-anchor="middle" class="txt">+ voltage divider</text><text x="194" y="246" text-anchor="middle" class="small">Ambient light input</text>
+<rect x="80" y="320" width="308" height="150" fill="#f4f0ff" stroke="#6241a5" class="box"/>
+<text x="234" y="365" text-anchor="middle" class="head">4×4 Matrix Keypad</text><text x="234" y="398" text-anchor="middle" class="txt">RTC hour / minute /</text><text x="234" y="425" text-anchor="middle" class="txt">second editing</text><text x="234" y="451" text-anchor="middle" class="small">Rows P1.16–P1.19 • Cols P1.20–P1.23</text>
+<rect x="80" y="515" width="308" height="130" fill="#fff0f0" stroke="#b33" class="box"/>
+<text x="234" y="565" text-anchor="middle" class="head">EINT0 Push-button</text><text x="234" y="598" text-anchor="middle" class="txt">RTC Edit Request (P0.1)</text>
+
+<!-- MCU -->
+<rect x="582" y="125" width="420" height="555" fill="#edf5ff" stroke="#174a82" stroke-width="3" rx="18"/>
+<text x="792" y="170" text-anchor="middle" class="head" style="font-size:27px;fill:#153b67">LPC2148</text>
+<text x="792" y="202" text-anchor="middle" class="head" style="font-size:25px;fill:#153b67">ARM7 Microcontroller</text>
+<text x="792" y="240" text-anchor="middle" class="txt">Embedded C control logic (Main loop)</text>
+<rect x="620" y="265" width="344" height="82" class="inner"/>
+<text x="792" y="298" text-anchor="middle" class="head">ADC0</text><text x="792" y="326" text-anchor="middle" class="txt">Analog-to-digital converter</text>
+<rect x="620" y="365" width="344" height="150" class="inner"/>
+<text x="792" y="400" text-anchor="middle" class="head">RTC Peripheral (Internal)</text><text x="792" y="440" text-anchor="middle" class="txt">32.768 kHz crystal</text><text x="792" y="477" text-anchor="middle" class="txt">Provides time (HH:MM:SS)</text>
+<rect x="620" y="535" width="344" height="105" class="inner"/>
+<text x="792" y="575" text-anchor="middle" class="head">Timer0 (Internal)</text><text x="792" y="610" text-anchor="middle" class="txt">Keypad input timeout</text>
+
+<!-- outputs -->
+<rect x="1170" y="135" width="294" height="190" fill="#eff8e9" stroke="#34712c" class="box"/>
+<text x="1317" y="178" text-anchor="middle" class="head">16×2 LCD</text><rect x="1205" y="195" width="224" height="64" fill="#c8e68b" stroke="#222" stroke-width="2"/>
+<text x="1220" y="222" class="txt">HH:MM:SS</text><text x="1220" y="248" class="txt">LDR voltage • LED status</text><text x="1317" y="294" text-anchor="middle" class="small">Time, status and edit prompts</text>
+<rect x="1170" y="415" width="294" height="190" fill="#fff8dc" stroke="#b58a00" class="box"/>
+<text x="1317" y="462" text-anchor="middle" class="head">Streetlight LED</text><text x="1317" y="497" text-anchor="middle" class="txt">High-power LED output</text><rect x="1230" y="525" width="174" height="52" class="inner"/><text x="1317" y="557" text-anchor="middle" class="txt">ACTIVE-LOW</text>
+
+<!-- connections -->
+<path d="M308 210 H500 V306 H620" class="signal"/><text x="460" y="190" text-anchor="middle" class="small">Analog light-level voltage</text>
+<path d="M388 395 H582" class="signal"/><text x="485" y="375" text-anchor="middle" class="small">Key input</text>
+<path d="M388 580 H582" class="signal"/><text x="485" y="558" text-anchor="middle" class="small">External interrupt request</text>
+<path d="M1002 220 H1170" class="signal"/><text x="1086" y="195" text-anchor="middle" class="small">Display data / control</text>
+<path d="M1002 510 H1170" class="signal"/><text x="1085" y="485" text-anchor="middle" class="small">LED control (P0.0)</text>
+
+<!-- power supply -->
+<rect x="650" y="725" width="285" height="95" fill="#f4f4f4" stroke="#555" class="box"/>
+<text x="792" y="763" text-anchor="middle" class="head">Power Supply</text><text x="792" y="793" text-anchor="middle" class="txt">Regulated power to modules</text>
+<path d="M792 725 V680" class="power"/><path d="M650 772 H184 V645" class="power"/><path d="M935 772 H1317 V605" class="power"/><path d="M184 772 V275" class="power"/><path d="M1317 415 V325" class="power"/>
+
+<!-- logic -->
+<rect x="264" y="855" width="825" height="130" fill="#fff" stroke="#174a82" stroke-width="2" stroke-dasharray="9 6" rx="12"/>
+<text x="300" y="895" class="head" style="fill:#174a82">LED CONTROL LOGIC (as implemented in ledstatus.c)</text>
+<text x="300" y="930" class="txt">LED ON if (hour &gt; 17) OR (hour &lt; 7) OR (LDR voltage &gt; 1.9 V); otherwise OFF.</text>
+<text x="300" y="963" class="txt">The LED output is active-low.</text>
+</svg>
