@@ -8,6 +8,10 @@ Conventional streetlights may remain ON when they are not required. This project
 
 The project uses an LCD to display the RTC time and status, a keypad for user input, and an external interrupt (EINT0) to enter the RTC editing routine.
 
+## Block Diagram
+
+![ARM mini project block diagram](Reference_images/arm_miniproject_block_diagram.svg)
+
 ## 2. Main Features
 
 - LPC2148 ARM7 microcontroller-based control.
@@ -128,7 +132,6 @@ The following images are embedded in the relevant hardware sections using GitHub
 ## LPC2148 street-light system block diagram
 
 This diagram gives the high-level view of the controller and its peripheral modules. The LPC2148 is the central processing unit: it receives time information from the RTC, ambient-light information from the LDR/ADC, and user commands from the keypad or external interrupt. It then updates the LCD and controls the streetlight LED. The diagram is a functional overview; use the pin definitions in the source files for exact wiring.
-
 
 ## LCD wiring and contrast adjustment
 
